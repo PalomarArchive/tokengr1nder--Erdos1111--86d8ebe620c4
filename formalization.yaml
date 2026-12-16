@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: "Lean formalization of a weaker case of Liu and Meng’s disproof of Erdős 1111"
+  description: >-
+    Chenghua Liu and Boning Meng disproved the El-Zahar–Erdős conjecture
+    using triangle-free graphs of arbitrarily large girth. This development
+    formalizes the weaker case of clique number below four and c = 7.
+    The result already gives the negative answer to the original question.
+    No new mathematical result is claimed.
+  authors:
+    - Tokengrinder
+  responsible_maintainers:
+    - Tokengrinder
+  license: Apache-2.0
+
+sources:
+  - title: "A disproof of the El-Zahar–Erdős conjecture"
+    authors:
+      - Chenghua Liu
+      - Boning Meng
+    id: "https://arxiv.org/abs/2611.24735v1"
+    type: paper
+    location: "Theorem 1, Lemmas 2 and 3, Sections 2 and 3"
+    relationship: adapts
+    note: >-
+      The mathematics is due to Liu and Meng. We use their ordered
+      blocks and bound the probability of a four-clique directly.
+      We omit the short-cycle deletion and the stronger girth conclusion.
+  - title: "Erdős Problems, problem 1111"
+    id: "https://www.erdosproblems.com/1111"
+    type: other
+    relationship: formalizes
+    note: >-
+      The answer is negative. For t = 4 and c = 7 every positive d fails.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/ErdosProblems/1111.lean"
+    relationship: adapts
+    note: >-
+      The Formal Conjectures Authors supplied the definition of Anticomplete
+      and the proposition under the negation. Both are reproduced verbatim
+      without importing a problem statement as a premise.
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C15
+    - 05C80
+
+status:
+  scope: >-
+    Only the negative answer to the main question is compared. The proof
+    uses arbitrarily high chromatic number with clique number below four.
+    It makes no assertion about the stronger triangle-free conclusion
+    of the paper or the separate Formal Conjectures variants.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: Erdos1111.erdos_1111
+      file: Submission/Official.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        AI agents located the paper, adapted its argument to the weaker
+        clique bound, wrote and checked the Lean proofs, and prepared the
+        release and statement comparison.
+      prompting_notes: >-
+        The maintainer requested a Lean solution of the main question,
+        exact alignment with Formal Conjectures, and explicit attribution
+        of the mathematical result to Liu and Meng.
+  notes: >-
+    AI involvement was substantive. Earlier exploratory work also used
+    Gemini. The project makes no claim of independent human review.
+
+fidelity:
+  divergences: >-
+    The outer negation records the negative answer. The quantified
+    proposition and Anticomplete are those of Formal Conjectures at
+    3bc39c3ca064f803f3c959ece04039846e6b3b33. We omit catalogue
+    attributes and unrelated declarations. The internal statement
+    uses Fintype and cliqueNum. The final proof converts the official
+    hypotheses and conclusion to the internal formulation.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    AI agents checked the scope, compared the declaration with its
+    source and ran Lean with axiom checks. No author endorsement is claimed.
+
+alignment:
+  namespace: Erdos1111
+  statements:
+    - source: "Erdős problem 1111, negation of the main assertion"
+      lean: Erdos1111.erdos_1111
+      module: Submission.Official
+      status: proved
